@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaVulcaBoulder - Gimnasio de Escalada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/img/salida_roca2.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .scroll-smooth { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 scroll-smooth">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white fixed w-full z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <a href="#inicio">
+                        <img src="assets/img/logo_blanco.png" alt="LaVulcaBoulder Logo" class="h-40">
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#clases" class="hover:text-emerald-400 transition-colors px-3 py-2 rounded-md font-medium">Clases</a>
+                        <a href="#horarios" class="hover:text-emerald-400 transition-colors px-3 py-2 rounded-md font-medium">Horarios</a>
+                        <a href="#eventos" class="hover:text-emerald-400 transition-colors px-3 py-2 rounded-md font-medium">Eventos</a>
+                        <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2 rounded-full font-bold transition-all">Únete Hoy</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-slate-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#clases" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Clases</a>
+                <a href="#horarios" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Horarios</a>
+                <a href="#eventos" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Eventos</a>
+                <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold block px-3 py-2 rounded-md text-base">Únete Hoy</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl mx-auto text-white mt-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                SUPERA TUS <span class="text-emerald-400">LÍMITES</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-200 font-light">
+                El centro de escalada más completo de la ciudad. Rutas para todos los niveles, comunidad increíble y entrenamiento profesional.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#clases" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                    Ver Clases
+                </a>
+                <a href="#horarios" class="bg-transparent border-2 border-white hover:bg-white hover:text-slate-900 text-white font-bold py-4 px-8 rounded-full transition-all">
+                    Horarios de Apertura
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Hours Banner -->
+    <div class="bg-slate-900 text-white py-12 relative -mt-10 z-10 shadow-2xl mx-4 md:mx-10 rounded-xl">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-around items-center text-center gap-8">
+            <div>
+                <i class="fa-regular fa-clock text-emerald-400 text-4xl mb-3"></i>
+                <h3 class="text-xl font-bold uppercase tracking-wide">Lunes a Viernes</h3>
+                <p class="text-2xl font-light">09:00 - 23:00</p>
+            </div>
+            <div class="hidden md:block w-px h-16 bg-slate-700"></div>
+            <div>
+                <i class="fa-regular fa-calendar-check text-emerald-400 text-4xl mb-3"></i>
+                <h3 class="text-xl font-bold uppercase tracking-wide">Sábados y Domingos</h3>
+                <p class="text-2xl font-light">09:00 - 21:00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classes Section -->
+    <section id="clases" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-slate-900">Nuestras Clases</h2>
+                <p class="mt-4 text-xl text-gray-500">Instrucción experta para todas las edades y niveles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Kids Classes -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border border-slate-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="assets/img/muro2.jpeg" alt="Niños escalando" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-emerald-500 text-white px-4 py-1 rounded-full font-bold text-sm">Desde 4 años</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-child-reaching text-emerald-500 text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-slate-800">Escuela para Niños</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            Fomentamos la confianza, la coordinación y la diversión en un ambiente seguro. Nuestros instructores están certificados para trabajar con los más pequeños.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2"></i>
+                                <span>Desarrollo psicomotriz.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2"></i>
+                                <span>Juegos y desafíos grupales.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2"></i>
+                                <span>Equipamiento de seguridad incluido.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Adults & Youth Classes -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border border-slate-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="assets/img/gente_escalando1.jpeg" alt="Adultos escalando" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-slate-800 text-white px-4 py-1 rounded-full font-bold text-sm">Jóvenes y Adultos</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-users text-emerald-500 text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-slate-800">Clases Dirigidas</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            Mejora tu técnica, fuerza y resistencia. Clases estructuradas para principiantes, intermedios y avanzados.
+                        </p>
+                        
+                        <!-- Schedule Table -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-200">
+                            <h4 class="font-bold text-slate-900 mb-3 border-b pb-2">Horarios de Clases</h4>
+                            
+                            <div class="grid grid-cols-3 gap-2 text-sm mb-2">
+                                <div class="font-semibold text-emerald-600">Lun - Jue</div>
+                                <div class="col-span-2 text-gray-700">
+                                    <span class="block">19:00 - 21:00</span>
+                                    <span class="block">21:00 - 23:00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2 text-sm mb-2 bg-slate-50 p-1 rounded">
+                                <div class="font-semibold text-emerald-600">Viernes</div>
+                                <div class="col-span-2 text-gray-700">
+                                    <span class="block">17:00 - 19:00</span>
+                                    <span class="block">19:00 - 21:00</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-sm">
+                                <div class="font-semibold text-emerald-600">Sábados</div>
+                                <div class="col-span-2 text-gray-700">
+                                    <span class="block">09:00 - 11:00</span>
+                                    <span class="block">11:00 - 13:00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Hours Section (ID for Navigation) -->
+    <section id="horarios" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-8">Horarios de Atención General</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500 transition-colors">
+                    <div class="text-emerald-400 text-5xl mb-4"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Semana</h3>
+                    <p class="text-gray-400 mb-4">Lunes a Viernes</p>
+                    <p class="text-4xl font-bold">09:00 - 23:00</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-emerald-500 transition-colors">
+                    <div class="text-emerald-400 text-5xl mb-4"><i class="fa-solid fa-sun"></i></div>
+                    <h3 class="text-2xl font-bold mb-2">Fin de Semana</h3>
+                    <p class="text-gray-400 mb-4">Sábados y Domingos</p>
+                    <p class="text-4xl font-bold">09:00 - 21:00</p>
+                </div>
+            </div>
+            <div class="mt-12">
+                <p class="text-gray-400 italic">*Los días feriados pueden tener horarios especiales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events and Community Section -->
+    <section id="eventos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-slate-900">Comunidad y Eventos</h2>
+                <p class="mt-4 text-xl text-gray-500">Más que un gimnasio, somos un punto de encuentro.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cafe Card -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border border-slate-100 flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="assets/img/cafe1.jpeg" alt="Cafetería del gimnasio" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-mug-saucer text-emerald-500 text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-slate-800">Café de Especialidad</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            Recarga energías con nuestro café de grano seleccionado o disfruta de snacks saludables. El lugar perfecto para relajarte después de entrenar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Training Talks Card -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border border-slate-100 flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="assets/img/entrenamiento1.jpeg" alt="Charla de entrenamiento" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-person-chalkboard text-emerald-500 text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-slate-800">Charlas y Talleres</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            Ofrecemos charlas sobre nutrición, prevención de lesiones y técnicas avanzadas de escalada impartidas por expertos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rock Trips Card -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border border-slate-100 flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="assets/img/salida_roca1.jpeg" alt="Salidas a roca" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-mountain-sun text-emerald-500 text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-slate-800">Salidas a Roca</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            Únete a nuestras salidas organizadas a los mejores spots de escalada en roca de la región. ¡Aplica lo aprendido en el muro!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <p class="text-gray-700 text-lg">
+                    Para más información, revisa nuestro 
+                    <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-semibold hover:underline">perfil de Instagram</a>
+                    o contáctanos por <span class="font-semibold">WhatsApp</span>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-gray-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-2xl font-bold text-white tracking-wider">LaVulcaBoulder</span>
+                <p class="mt-2 text-sm text-gray-500">© 2023 LaVulcaBoulder Gym. Todos los derechos reservados.</p>
+                <p class="mt-1 text-sm text-gray-400">Avenida Simón Bolívar 6330</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-emerald-400 text-2xl transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-emerald-400 text-2xl transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/lavulcaboulder/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-emerald-400 text-2xl transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
